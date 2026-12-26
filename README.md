@@ -16,7 +16,7 @@ A turn-based dungeon crawler in one compact HTML file. Send your shade ahead to 
 
 ## What it is
 
-Shadow Ledger is an ink-and-parchment crawler in a single 42 KB page. The compact rebuild draws the whole dungeon as a DOM grid of 360 tiles with CSS shapes, so there is no canvas, no framework, no font download and no network request of any kind. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. It plays offline from its own files.
+Shadow Ledger is an ink-and-parchment crawler in a single 47 KB page. The compact rebuild draws the whole dungeon as a DOM grid of 360 tiles with CSS shapes, so there is no canvas, no framework, no font download and no network request of any kind. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. It plays offline from its own files. A **floor map** panel sits beside the board (never over it), and **The Tallyman's HUD** is a 26-tick tally bar with a re-ink countdown and a marked chip.
 
 It is an entry in the make.fun bounty [Make the best dungeon crawler game](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200).
 
@@ -47,10 +47,10 @@ All four are 1280x720 renders of the compact game's own code, played up to each 
 
 | File | Scene |
 | --- | --- |
-| `01-title.jpg` | Title screen over the Ember Vault plate (the cover) |
-| `02-scout.jpg` | Floor I: the shade runs east and springs both spike plates, traps 2, shade 2 |
-| `03-marked.jpg` | Floor II: the shade marks an Ash Husk, +3 damage on the next strike |
-| `04-tallyman.jpg` | Floor III: The Tallyman marked, boss meter at 22 / 26 in the HUD |
+| `01-title.jpg` | Title card over the Ember Vault plate, with the floor map and key in the sidebar (the cover) |
+| `02-scout.jpg` | Floor I, turn 10: the shade runs east and springs both spike plates, traps 2, shade 2 |
+| `03-marked.jpg` | Floor II, turn 52: the shade marks an Ash Husk, +3 damage on the next strike, an amber ember vent in view |
+| `04-tallyman.jpg` | Floor III, turn 134: The Tallyman marked at 22 / 26: 26-tick tally bar, quill pips at 2 turns, MARKED chip |
 
 ## How the shadow works
 
@@ -58,8 +58,14 @@ Your shade is the only thing in the dungeon that can take a trap's first bite fo
 
 - **Scout**: press `Q`, or hold `Shift` with a direction. Your shade runs up to six tiles, reveals the floor, springs the first trap it meets harmlessly, and marks the first enemy it touches.
 - **Mark**: a marked enemy takes **+3 damage** from your next strike and skips its next turn.
-- **Tells**: faint red crosses show an armed trap you have stood next to. A sprung plate stays disarmed, except when The Tallyman re-inks one every third turn.
+- **Tells**: beside you, an armed trap shows its glyph on the board: a crimson cross for spikes, an amber coal for an ember vent, a crimson ring for an alarm glyph. A sprung plate is a thin outline and stays disarmed, except when The Tallyman re-inks one every third turn.
 - **Traps**: spikes deal 2 vitals, ember vents deal 1 and burn a shade charge, alarm glyphs wake every enemy on the floor.
+
+## Reading the HUD
+
+- **Run ledger**: vitals, shade charges, attack, traps sprung, shadows sent, your relics and the last field notes.
+- **Boss meter**: against The Tallyman, a tally bar of 26 ticks counts his wounds. Three quill pips count the turns until he re-inks a sprung trap, and turn crimson with "next turn" on the last one. A crimson **MARKED** chip shows while your shade's mark is on him: +3 on the next strike and he loses a turn.
+- **Floor map**: beside the board, never over it: a 24x15 sketch with seen rooms, foes, chests, the stair, your position and your shade, plus the floor numeral, the share of the floor mapped and a six-entry key.
 
 ## Controls
 
@@ -102,7 +108,7 @@ Each stair restores 2 vitals, 1 shade charge and 1 draught.
 
 ## Built with
 
-- **HTML and CSS** for the ledger HUD, the 24x15 tile grid, the CSS-drawn sprites, traps and chests, and the minimap.
+- **HTML and CSS** for the ledger HUD, the 24x15 tile grid, the CSS-drawn sprites, traps and chests, the floor-map sidebar and the tally-mark boss meter.
 - **Vanilla JavaScript** for the turn-based rules, the shade scout, enemy turns and the boss.
 - **Node 22** for `main.ts`, a type-stripped standard-library script that hands in the game or serves it locally.
 

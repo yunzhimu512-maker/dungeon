@@ -37,11 +37,29 @@ main{flex:1;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr)
 .pips i.on{background:var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
 .gear{font-size:15px;color:var(--ink2)}
 .gear b{color:var(--ink)}
-.boss{border:1.5px solid var(--crim);padding:8px 11px;background:rgba(142,31,25,.07);margin:9px 0}
-.boss .row b{font-size:21px;color:var(--crim)}
-.bbar{height:11px;border:1.5px solid var(--ink);background:var(--pl);padding:2px;margin:5px 0}
-.bbar i{display:block;height:100%;background:var(--crim);transition:width .2s}
-.boss p{margin:0;font-size:14px;font-style:italic;color:var(--ink2)}
+.boss{position:relative;border:1.5px solid var(--crim);border-left-width:5px;padding:8px 11px 9px;background:rgba(142,31,25,.06);margin:9px 0}
+.btop{display:flex;align-items:center;gap:8px}
+.bseal{flex:none;width:22px;height:22px;border-radius:50%;background:var(--crim);border:1.5px solid var(--ink);box-shadow:0 0 0 1.5px rgba(244,231,202,.85);position:relative}
+.bseal::before{content:"";position:absolute;left:20%;top:30%;width:60%;height:30%;border-radius:40%;background:radial-gradient(circle at 28% 50%,#1b1512 0 24%,transparent 25%),radial-gradient(circle at 72% 50%,#1b1512 0 24%,transparent 25%),#ead9b7}
+.btop>b{flex:1;font:700 20px/1.1 var(--disp);color:var(--crim)}
+.bhp{font:600 11px var(--lbl);letter-spacing:.08em;color:var(--ink2);white-space:nowrap}
+.bhp b{font:700 22px/1 var(--disp);color:var(--crim);letter-spacing:0}
+.bbar{display:flex;gap:1.5px;height:14px;margin:6px 0 7px}
+.bbar i{flex:1;min-width:0;background:rgba(142,31,25,.16);box-shadow:inset 0 0 0 .5px rgba(80,30,20,.25)}
+.bbar i.on{background:var(--crim)}
+.bbar i:nth-child(5n){margin-right:3px}
+.bmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11px var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.quill{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.quill i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink2);display:inline-block}
+.quill i.on{background:var(--crim);border-color:var(--crim)}
+.quill em{font-style:normal;margin-left:3px}
+.quill.hot{color:var(--crim)}
+.quill.hot i{border-color:var(--crim)}
+.batk{white-space:nowrap}
+.batk b{font:700 15px/1 var(--disp);letter-spacing:0;color:var(--ink)}
+.bmark{display:none;margin:7px 0 0;padding:4px 8px 4px 22px;position:relative;background:var(--crim);color:#f8ead0;font:600 11px/1.3 var(--lbl);letter-spacing:.08em;text-transform:uppercase}
+.bmark.on{display:block}
+.bmark::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;background:#f8ead0;transform:translateY(-50%) rotate(45deg)}
 .notes{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:8px}
 .notes span:last-child{font-size:14px;font-style:italic;color:var(--ink2);text-transform:none;letter-spacing:0}
 #log{list-style:none;margin:3px 0 0;padding:0}
@@ -72,6 +90,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr)
 .c.co{background-image:radial-gradient(circle at 34% 40%,#d9a640 0 11%,transparent 12%),radial-gradient(circle at 62% 56%,#c9922f 0 11%,transparent 12%),radial-gradient(circle at 46% 70%,#d9a640 0 9%,transparent 10%),radial-gradient(circle at 68% 30%,#d9a640 0 8%,transparent 9%)}
 .c.tr::before{content:"";position:absolute;left:15%;top:15%;right:15%;bottom:15%;background:linear-gradient(45deg,transparent 41%,var(--crim) 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,var(--crim) 41% 59%,transparent 59%);border-radius:50%}
 .c.tr.al::before{background:radial-gradient(circle,transparent 34%,var(--crim) 35% 50%,transparent 51%)}
+.c.tr.em::before{background:radial-gradient(circle,#ffd98a 0 18%,#d97a1f 19% 52%,#8e3f0e 53% 68%,transparent 69%)}
 .c.sp::before{content:"";position:absolute;left:30%;top:30%;width:40%;height:40%;border:1.5px solid rgba(50,38,26,.55);border-radius:2px;transform:rotate(45deg)}
 .e{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:block;font-style:normal}
 .me{width:56%;aspect-ratio:1;background:#211c18;border:1.5px solid #0c0a08;border-radius:50% 50% 42% 42%;box-shadow:0 0 0 1.5px rgba(244,231,202,.65);z-index:4}
@@ -92,11 +111,19 @@ main{flex:1;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr)
 .en.bo::before{left:18%;top:32%;width:64%;height:26%;border-radius:40%;background:radial-gradient(circle at 30% 50%,#1b1512 0 22%,transparent 23%),radial-gradient(circle at 70% 50%,#1b1512 0 22%,transparent 23%),#ead9b7}
 .en.mk{outline:2px solid var(--crim);outline-offset:1px}
 .en.mk::after{content:"";position:absolute;left:50%;top:-52%;width:30%;aspect-ratio:1;background:var(--crim);border:1px solid #f4e7ca;transform:translateX(-50%) rotate(45deg);z-index:5}
-.mm{position:absolute;right:10px;top:10px;width:clamp(104px,15.5vw,164px);background:rgba(244,231,202,.95);border:1.5px solid var(--ink);padding:4px 5px 5px;box-shadow:3px 3px 0 rgba(42,31,20,.22);z-index:6}
-.mmh{display:flex;justify-content:space-between;padding:0 2px 3px;font:600 10px var(--lbl);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-#mini{display:grid;grid-template-columns:repeat(24,1fr);aspect-ratio:24/15;background:#ead9b6;border-top:1px solid #7b6346}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 158px;gap:12px;align-items:start}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mm{background:rgba(244,231,202,.72);border:1.5px solid var(--ink);padding:4px 5px 5px;box-shadow:3px 3px 0 rgba(42,31,20,.18)}
+.mmh{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 3px;font:600 10px var(--lbl);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mmh b{font:700 13px/1 var(--disp);color:var(--ink);letter-spacing:0}
+#mini{display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(15,1fr);aspect-ratio:24/15;background:#ead9b6;border-top:1px solid #7b6346}
 #mini i{display:block}
-.mw{background:#7a6449}.mf{background:#f5e5c5}.md{background:#d9c49f}.ms{background:#2a2119}.mc{background:var(--gold)}.mx{background:#5e1713}.mb{background:#8e1f19}.mp{background:#c33a27;border-radius:50%}.mk{background:#1e2228;border-radius:50%}
+.mseen{display:flex;justify-content:space-between;margin-top:4px;padding:3px 2px 0;border-top:1px solid #7b6346;font:600 10px var(--lbl);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.mseen b{color:var(--ink);letter-spacing:.04em}
+.mw{background:#7a6449}.mf{background:#f5e5c5}.md{background:#d9c49f}.ms{background:#2a2119}.mc{background:var(--gold)}.mx{background:#8e1f19}.mb{background:#8e1f19;border-radius:50%;box-shadow:inset 0 0 0 1px #f4e7ca}.mp{background:#1c1813;border-radius:50%;box-shadow:0 0 0 1px #f4e7ca}.mk{background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.5px #2a2a33}
+.mkey{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;margin:0;padding:0;font:600 10px var(--lbl);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.mkey li{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.mkey i{flex:none;width:9px;height:9px;display:block}
 .toast{position:absolute;left:10px;bottom:10px;max-width:62%;margin:0;padding:7px 11px 7px 25px;background:rgba(244,232,208,.95);border:1px solid var(--ink);font-size:15px;line-height:1.3;color:var(--ink);z-index:8}
 .toast::before{content:"";position:absolute;left:9px;top:12px;width:7px;height:7px;background:var(--ink2);transform:rotate(45deg)}
 .toast[data-tone=danger]::before{background:var(--crim)}.toast[data-tone=good]::before{background:var(--moss)}.toast[data-tone=warn]::before{background:var(--gold)}
@@ -133,15 +160,17 @@ main{flex:1;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr)
   .dock{grid-template-columns:repeat(4,1fr)}
   .b.gold{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;min-height:36px;padding:3px 10px}
   .b{padding:5px 7px;font-size:14px}
+  .stage{grid-template-columns:minmax(0,1fr) 132px;gap:10px}
 }
 @media (min-width:861px) and (max-height:760px){
   .page{padding-top:7px;padding-bottom:5px}
   .top{padding-bottom:5px}
-  main{grid-template-columns:minmax(250px,370px) minmax(0,1fr);padding-top:6px}
+  main{grid-template-columns:minmax(250px,312px) minmax(0,1fr);gap:26px;padding-top:6px}
   .plate{padding:7px 10px}
   .phead{padding-bottom:4px;margin-bottom:6px}
+  .stage{grid-template-columns:minmax(0,1fr) 150px;gap:11px}
   .dock{margin-top:6px}
-  .b{min-height:42px}
+  .b{min-height:46px}
   .foot{display:none}
   .bot{margin-top:5px;padding-top:5px}
 }
@@ -153,7 +182,8 @@ main{flex:1;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr)
   main{grid-template-columns:1fr;gap:13px;padding-top:11px}
   .phead{grid-template-columns:1fr auto;gap:1px 10px}
   .obj{grid-column:1/-1;text-align:left;font-size:14px}
-  .mm{width:clamp(92px,22vw,138px);right:8px;top:8px;padding:3px}
+  .stage{display:block}
+  .side{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:start;margin-top:8px}
   .toast{left:8px;bottom:8px;max-width:60%;font-size:13px;padding:5px 8px 5px 21px}
   .toast::before{left:8px;top:10px;width:6px;height:6px}
   .dpad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
@@ -201,9 +231,17 @@ dialog#help::backdrop{background:rgba(22,16,11,.62)}
       </div>
       <p class="gear" id="gear"></p>
       <div class="boss" id="boss" hidden>
-        <div class="row"><b id="bn">The Tallyman</b><span class="lbl" id="bh">26 / 26</span></div>
-        <div class="bbar"><i id="bb"></i></div>
-        <p id="bnote"></p>
+        <div class="btop">
+          <span class="bseal" aria-hidden="true"></span>
+          <b id="bn">The Tallyman</b>
+          <span class="bhp"><b id="bh">26</b> / <span id="bm">26</span></span>
+        </div>
+        <div class="bbar" id="bb" aria-hidden="true"></div>
+        <div class="bmeta">
+          <span class="quill" id="bq"></span>
+          <span class="batk">ATK <b id="ba">2</b></span>
+        </div>
+        <p class="bmark" id="bmark">Marked &middot; +3 next strike &middot; skips a turn</p>
       </div>
       <div class="notes"><span class="lbl">Field notes</span><span id="nfloor"></span></div>
       <ul id="log"></ul>
@@ -214,11 +252,27 @@ dialog#help::backdrop{background:rgba(22,16,11,.62)}
         <p class="obj" id="obj"></p>
         <div class="turn"><span class="lbl">Turn</span><b id="turn">00</b></div>
       </div>
-      <div class="board">
-        <div id="map" aria-hidden="true"></div>
-        <div class="mm" aria-hidden="true"><div class="mmh"><span>Map</span><span id="mfr">I</span></div><div id="mini"></div></div>
-        <p class="toast" id="toast" role="status" aria-live="polite" data-tone="ink"></p>
-        <div class="over" id="over" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+      <div class="stage">
+        <div class="board">
+          <div id="map" aria-hidden="true"></div>
+          <p class="toast" id="toast" role="status" aria-live="polite" data-tone="ink"></p>
+          <div class="over" id="over" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+        </div>
+        <aside class="side" aria-hidden="true">
+          <div class="mm">
+            <div class="mmh"><span>Floor map</span><b id="mfr">I</b></div>
+            <div id="mini"></div>
+            <div class="mseen"><span>Mapped</span><b id="mseen">100%</b></div>
+          </div>
+          <ul class="mkey">
+            <li><i class="sw mp"></i>You</li>
+            <li><i class="sw mk"></i>Shade</li>
+            <li><i class="sw mx"></i>Foe</li>
+            <li><i class="sw mb"></i>Tallyman</li>
+            <li><i class="sw mc"></i>Chest</li>
+            <li><i class="sw ms"></i>Stair</li>
+          </ul>
+        </aside>
       </div>
       <div class="dpad" aria-label="Move">
         <button class="dp" data-d="north" type="button" aria-label="Walk north">&#8593;</button>
@@ -245,7 +299,7 @@ dialog#help::backdrop{background:rgba(22,16,11,.62)}
     <ul>
       <li><b>Walk and strike.</b> WASD or arrows walk; walk into a foe to hit it, or press E to strike the nearest adjacent enemy. Bumping a wall only turns you and costs no turn.</li>
       <li><b>Scout.</b> Press Q, or hold Shift with a direction. Your shade runs up to six tiles, springs traps harmlessly, reveals the floor, and marks the first enemy it touches. A marked enemy takes +3 damage from your next strike and loses its next turn.</li>
-      <li><b>Traps.</b> Spikes deal 2 vitals. Ember vents deal 1 and burn a shade charge. Alarm glyphs wake the floor. Stand next to an armed trap to spot it. A sprung trap stays disarmed, unless The Tallyman re-inks one every third turn.</li>
+      <li><b>Traps.</b> Spikes (a crimson cross) deal 2 vitals. Ember vents (an amber coal) deal 1 and burn a shade charge. Alarm glyphs (a crimson ring) wake the floor. Stand next to an armed trap to spot it. A sprung trap stays disarmed, unless The Tallyman re-inks one every third turn. His HUD shows the tally of his wounds, the turns until his quill dips, and when your shade has marked him.</li>
       <li><b>Loot and stairs.</b> Walk over coins, chests and relics to claim them. Each stair restores 2 vitals, 1 shade and 1 draught. On the last floor, The Tallyman guards the final stair.</li>
       <li><b>Other keys.</b> Space waits one turn, R drinks a draught (+6 vitals), H opens this card. On a touch screen use the buttons under the board.</li>
     </ul>
@@ -704,10 +758,15 @@ function draw() {
   E.boss.hidden = !bossOn;
   if (bossOn) {
     $('bn').textContent = b.n;
-    $('bh').textContent = `${Math.max(0, b.hp)} / ${b.max}`;
-    $('bb').style.width = Math.max(0, b.hp / b.max * 100) + '%';
-    const to = (3 - S.ft % 3) % 3;
-    $('bnote').textContent = to === 0 ? 'Quill raised. He re-inks a sprung trap on this turn.' : `Re-inks a sprung trap in ${to} turn${to === 1 ? '' : 's'}. Marked foes lose a turn.`;
+    $('bh').textContent = String(Math.max(0, b.hp));
+    $('bm').textContent = String(b.max);
+    if (E.bb.childElementCount !== b.max) E.bb.innerHTML = Array.from({ length: b.max }, () => '<i></i>').join('');
+    for (let i = 0; i < b.max; i++) E.bb.children[i].className = i < b.hp ? 'on' : '';
+    const left = 3 - S.ft % 3;
+    E.bq.className = 'quill' + (left === 1 ? ' hot' : '');
+    E.bq.innerHTML = Array.from({ length: 3 }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('') + `<em>Re-inks ${left === 1 ? 'next turn' : 'in ' + left + ' turns'}</em>`;
+    $('ba').textContent = b.atk;
+    E.bmark.className = 'bmark' + (b.marked ? ' on' : '');
   }
   drawMap();
   drawMini();
@@ -744,10 +803,11 @@ function drawMap() {
 
 function drawMini() {
   const p = S.p, a = S.anim, title = S.screen === 'title';
-  let h = '';
+  let h = '', seenN = 0, openN = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const t = S.tiles[y][x], seen = title || S.seen[y][x], vis = title || S.vis[y][x];
     let c = '';
+    if (!t.w) { openN++; if (seen) seenN++; }
     if (seen) {
       if (t.w) c = 'mw';
       else {
@@ -765,6 +825,7 @@ function drawMini() {
     h += `<i class="${c}"></i>`;
   }
   E.mini.innerHTML = h;
+  $('mseen').textContent = Math.round(seenN / openN * 100) + '%';
 }
 
 function onKey(e) {
@@ -784,7 +845,7 @@ function onKey(e) {
 }
 
 function boot() {
-  for (const id of ['map', 'mini', 'toast', 'over', 'card', 'hpN', 'hpB', 'pips', 'atk', 'traps', 'shadows', 'gear', 'boss', 'bn', 'bh', 'bb', 'bnote', 'nfloor', 'log', 'fno', 'fname', 'obj', 'turn', 'gold', 'drN', 'mfr', 'help', 'helpBtn', 'helpClose']) E[id] = $(id);
+  for (const id of ['map', 'mini', 'toast', 'over', 'card', 'hpN', 'hpB', 'pips', 'atk', 'traps', 'shadows', 'gear', 'boss', 'bn', 'bh', 'bm', 'bb', 'bq', 'ba', 'bmark', 'nfloor', 'log', 'fno', 'fname', 'obj', 'turn', 'gold', 'drN', 'mfr', 'mseen', 'help', 'helpBtn', 'helpClose']) E[id] = $(id);
   document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => act(b.dataset.a)));
   document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => move(b.dataset.d)));
   E.helpBtn.onclick = () => E.help.showModal();
