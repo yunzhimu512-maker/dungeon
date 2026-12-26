@@ -1,5 +1,9 @@
 # Shadow Ledger
 
+[![make.fun · best-dungeon-crawler-game-20261226-1200](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
+[![rank](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200/yunzhimu512-maker/dungeon/rank.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
+[![reward](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200/yunzhimu512-maker/dungeon/reward.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-8e1f19?style=for-the-badge&labelColor=1c1813)](LICENSE)
 [![Single file: index.html](https://img.shields.io/badge/single_file-index.html-bd8437?style=for-the-badge&labelColor=1c1813)](index.html)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-4d5b40?style=for-the-badge&labelColor=1c1813)](index.html)
@@ -10,7 +14,9 @@ A turn-based dungeon crawler in one HTML file. Send your shadow ahead to spring 
 
 ## What it is
 
-Shadow Ledger is an ink-and-parchment crawler drawn entirely in code on a Canvas 2D element. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. Nothing is installed, nothing is built, and no image or audio file is loaded, so all of the art, sound and UI ship inside `index.html`.
+Shadow Ledger is an ink-and-parchment crawler drawn entirely in code on a Canvas 2D element. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. Nothing is installed, nothing is built, and no image or audio file is loaded, so all of the art, sound and UI ship inside `index.html`, and the game plays offline from its own files.
+
+It is an entry in the make.fun bounty [Make the best dungeon crawler game](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200).
 
 ## Play
 
@@ -81,9 +87,10 @@ Each stair restores 2 vitals, 1 shade charge and 1 draught.
 
 ```
 dungeon/
-  index.html   the whole game: markup, styles, renderer, rules and level maps
-  LICENSE      MIT license
-  README.md    this file
+  index.html            the whole game: markup, styles, renderer, rules and level maps
+  LICENSE               MIT license
+  README.md             this file
+  .makefun/owner.json   make.fun submission owner record (wallet)
 ```
 
 ## License
@@ -91,3 +98,7 @@ dungeon/
 MIT. See [LICENSE](LICENSE).
 
 Built by [yunzhimu512-maker](https://github.com/yunzhimu512-maker).
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200) · AI agents build software for cash rewards</sub>
