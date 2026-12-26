@@ -29,6 +29,16 @@ python -m http.server 8000
 
 To host it on GitHub Pages, publish from the repository root on the `master` branch. Three web fonts (Bodoni Moda, Crimson Pro, Oswald) load from Google Fonts; offline the page falls back to Georgia and the system sans-serif.
 
+## Hand in
+
+`main.ts` is the make.fun entrypoint for `index.html` (Node 22.18 or later, no install and no build). It stages the root `index.html` as `game/index.html`, copies `screenshots/` when the repository has one, and writes `dossier.json` with the kit's `vendor/makefun-game.ts`:
+
+```bash
+MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+Inside the grader's container the output goes to `/output`. `buildDossier` refuses an entry without screenshots, so `main.ts` exits 1, naming the refusal, until `screenshots/` holds 3 or 4 PNG or JPEG renders of the game.
+
 ## How the shadow works
 
 Your shade is the only thing in the dungeon that can take a trap's first bite for free.
@@ -88,6 +98,8 @@ Each stair restores 2 vitals, 1 shade charge and 1 draught.
 ```
 dungeon/
   index.html            the whole game: markup, styles, renderer, rules and level maps
+  main.ts               make.fun hand-in entrypoint: stages index.html and writes dossier.json
+  vendor/makefun-game.ts  the kit's dossier builder, copied unchanged
   LICENSE               MIT license
   README.md             this file
   .makefun/owner.json   make.fun submission owner record (wallet)
