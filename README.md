@@ -1,4 +1,4 @@
-# Shadow Ledger
+# Shadow Ledger: 3 floors, 13 foes, 1 boss, 16 traps, 5 relics
 
 [![make.fun · best-dungeon-crawler-game-20261226-1200](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
 [![rank](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200/yunzhimu512-maker/dungeon/rank.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
@@ -10,13 +10,15 @@
 [![Last commit](https://img.shields.io/github/last-commit/yunzhimu512-maker/dungeon?style=for-the-badge&labelColor=1c1813&color=8e1f19)](https://github.com/yunzhimu512-maker/dungeon/commits/master)
 [![GitHub stars](https://img.shields.io/github/stars/yunzhimu512-maker/dungeon?style=for-the-badge&labelColor=1c1813&color=8e1f19)](https://github.com/yunzhimu512-maker/dungeon/stargazers)
 
-A turn-based dungeon crawler in one compact HTML file. Send your shade ahead to spring the traps and mark your foes, then walk in and collect.
+A turn-based dungeon crawler in one compact HTML file: **3 floors, 13 foes, 1 boss, 16 traps and 5 relics**. Its **shadow-clone trap memory** works like this: send your shade clone ahead and it runs up to six tiles, remembers and springs the first armed trap harmlessly, reveals the tiles it crosses, and marks the first foe it touches (+3 damage, loses a turn), then you walk in and collect.
 
-![Shadow Ledger title screen: the title card on the Ember Vault plate, with vitals, shade, field notes and action bar](screenshots/01-title.jpg)
+![Shadow Ledger combat cover: the cyan shade lands on a green Ash Husk in a torch-lit Floor II dungeon and marks it, with the objective banner, run ledger, floor map and bottom inventory bar](screenshots/01-combat.jpg)
 
 ## What it is
 
-Shadow Ledger is an ink-and-parchment crawler in a single 47 KB page. The compact rebuild draws the whole dungeon as a DOM grid of 360 tiles with CSS shapes, so there is no canvas, no framework, no font download and no network request of any kind. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. It plays offline from its own files. A **floor map** panel sits beside the board (never over it), and **The Tallyman's HUD** is a 26-tick tally bar with a re-ink countdown and a marked chip.
+Shadow Ledger is a torch-lit, dark full-screen crawler in a single 79 KB page. The whole dungeon is a DOM grid of 360 CSS-drawn tiles, with no canvas, no framework, no font download and no network request of any kind. Three floors stand between you and the ledger that owns your name: The Ember Vault, The Drowned Archive, and The Ledger's Keep, where **The Tallyman** guards the final stair. It plays offline from its own files.
+
+The screen fills with dungeon: a dark board of warm-lit flagstones and two-tone stone walls behind an **objective banner**, large colour-coded sprites with name tags (gold **You**, cyan **Shade**, green **Husk**, violet **Wraith**, rust **Gaoler** and the crimson, crowned **Tallyman**), floating **damage numbers** on every hit, a **floor map** sidebar inside the run ledger, The Tallyman's 26-tick boss HUD, and a **bottom inventory bar** with the four actions, six relic slots and your gold.
 
 It is an entry in the make.fun bounty [Make the best dungeon crawler game](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200).
 
@@ -43,29 +45,32 @@ Inside the grader's container the output goes to `/output`. `screenshots/` holds
 
 ## Screenshots
 
-All four are 1280x720 renders of the compact game's own code, played up to each scene in the in-app Chromium at 1280x720.
+All four are 1280x720 JPEG renders of the game's own code, played up to each scene in Chrome at 1280x720.
 
 | File | Scene |
 | --- | --- |
-| `01-title.jpg` | Title card over the Ember Vault plate, with the floor map and key in the sidebar (the cover) |
-| `02-scout.jpg` | Floor I, turn 10: the shade runs east and springs both spike plates, traps 2, shade 2 |
-| `03-marked.jpg` | Floor II, turn 52: the shade marks an Ash Husk, +3 damage on the next strike, an amber ember vent in view |
-| `04-tallyman.jpg` | Floor III, turn 134: The Tallyman marked at 22 / 26: 26-tick tally bar, quill pips at 2 turns, MARKED chip |
+| `01-combat.jpg` | Combat cover, Floor II turn 49: the shade lands on an Ash Husk and marks it (+3 on the next strike), the player waits three tiles back |
+| `02-scout.jpg` | Scout, Floor I turn 10: the shade runs east and springs both spike plates, traps 2, shade 2, with labelled You, Shade and Husk sprites |
+| `03-boss.jpg` | Boss, Floor III turn 134: The Tallyman struck for 7 (marked +3) and answers for 2; floating gold 7 and crimson -2, tally bar at 19 / 26 |
+| `04-title.jpg` | Title card over the torch-lit Ember Vault, with the objective banner, run ledger, floor map and bottom inventory bar |
 
 ## How the shadow works
 
-Your shade is the only thing in the dungeon that can take a trap's first bite for free.
+Your shade is a shadow clone with trap memory, and the only thing in the dungeon that can take a trap's first bite for free.
 
-- **Scout**: press `Q`, or hold `Shift` with a direction. Your shade runs up to six tiles, reveals the floor, springs the first trap it meets harmlessly, and marks the first enemy it touches.
+- **Scout**: press `Q`, or hold `Shift` with a direction. Your shade clone runs up to six tiles, reveals the floor, remembers and springs the first armed trap it meets harmlessly (the plate stays spent and outlined), and marks the first enemy it touches.
 - **Mark**: a marked enemy takes **+3 damage** from your next strike and skips its next turn.
 - **Tells**: beside you, an armed trap shows its glyph on the board: a crimson cross for spikes, an amber coal for an ember vent, a crimson ring for an alarm glyph. A sprung plate is a thin outline and stays disarmed, except when The Tallyman re-inks one every third turn.
 - **Traps**: spikes deal 2 vitals, ember vents deal 1 and burn a shade charge, alarm glyphs wake every enemy on the floor.
 
 ## Reading the HUD
 
-- **Run ledger**: vitals, shade charges, attack, traps sprung, shadows sent, your relics and the last field notes.
+- **Objective banner**: the wide ribbon above the board always names the current goal, from the floor objective to the Tallyman's fall and the open stair.
+- **Board**: warm torch-lit flagstones fade into black where the floor is unseen. Sprites are large and colour-coded with name tags; a marked enemy gains a gold outline and diamond. Floating numbers show every hit: gold for your strikes, larger bright gold for marked critical hits, crimson for damage to you (offset beside you), green for healing.
+- **Run ledger**: vitals, shade charges, attack, traps sprung, shadows sent and the field notes.
 - **Boss meter**: against The Tallyman, a tally bar of 26 ticks counts his wounds. Three quill pips count the turns until he re-inks a sprung trap, and turn crimson with "next turn" on the last one. A crimson **MARKED** chip shows while your shade's mark is on him: +3 on the next strike and he loses a turn.
 - **Floor map**: beside the board, never over it: a 24x15 sketch with seen rooms, foes, chests, the stair, your position and your shade, plus the floor numeral, the share of the floor mapped and a six-entry key.
+- **Bottom inventory bar**: Step, Scout, Strike and Draught buttons with their keys, six relic slots (Blade, Charm, Feather, Flask, Tally, Ledger) that light up when found, and your gold. The title card appears only on the title screen, never during play.
 
 ## Controls
 
@@ -119,7 +124,7 @@ dungeon/
   index.html              the whole compact game: markup, styles, rules and level maps
   main.ts                 entrypoint: node main.ts hands in, node main.ts --serve serves
   vendor/makefun-game.ts  the kit's dossier builder, copied unchanged
-  screenshots/            four 1280x720 JPEG renders; 01-title.jpg is the cover
+  screenshots/            four 1280x720 JPEG renders; 01-combat.jpg is the cover
   LICENSE                 MIT license
   README.md               this file
   .makefun/owner.json     make.fun submission owner record (wallet)
